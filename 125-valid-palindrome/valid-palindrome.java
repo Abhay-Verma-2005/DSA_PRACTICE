@@ -1,11 +1,11 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        s = s.toLowerCase();
-
-        int i = 0;
-        int j = s.length() - 1;
-
-        while (i < j) {
+        int i=0 , j=s.length()-1;
+        s=s.toLowerCase();
+        while(i<j){
+            if(i==j){
+                return true;
+            }
             while (i < j && !Character.isLetterOrDigit(s.charAt(i))) {
                 i++;
             }
@@ -14,14 +14,10 @@ class Solution {
                 j--;
             }
 
-            if (s.charAt(i) != s.charAt(j)) {
-                return false;
-            }
-
+            if(s.charAt(i)!=s.charAt(j)) return false;
             i++;
             j--;
         }
-
         return true;
     }
 }
