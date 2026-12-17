@@ -4,7 +4,7 @@ class Solution {
         int ans=0;
         int p=0;
         for(int i=0;i<s.length();i++){
-            while(!set.isEmpty() && set.contains(s.charAt(i))){
+            while(set.contains(s.charAt(i))){
                 set.remove(s.charAt(p));
                 p++;
             }
