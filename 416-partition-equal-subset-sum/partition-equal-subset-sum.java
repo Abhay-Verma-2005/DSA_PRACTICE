@@ -1,23 +1,23 @@
 class Solution {
-    Boolean[][] dp;
     public boolean canPartition(int[] nums) {
-        int sum=0;
+        int tar=0;
         for(int ele: nums){
-            sum+=ele;
+            tar+=ele;
         }
-        dp=new Boolean[nums.length][(sum/2)+1];
-        int tar=sum;
-        return solve(nums, 0, 0, sum);
+        if(tar%2==1) return false;
+        tar=tar/2;
+        int n=nums.length;
+        Boolean[][] dp= new Boolean[n][tar+1];
+        return solve(nums,0,tar,dp);
     }
-    public boolean solve(int[] nums, int tar, int i, int sum){
-        if(i>=nums.length || tar>(sum/2)) return false;
-        if(tar==sum-tar) return true;
+    public boolean solve(int[] nums, int i, int tar,Boolean[][] dp){
+        if(i>=nums.length || tar<0) return false;
+        if(tar==0) return true;
         if(dp[i][tar]!=null) return dp[i][tar];
-        // take 
-        boolean a= solve(nums, tar+nums[i],i+1, sum);
-        // not take
-        boolean b= solve(nums, tar,i+1,sum);
-        return dp[i][tar] = a || b;
-    }
+        boolean a=solve(nums,i+1,tar-nums[i],dp);
+        boolean b=solve(nums,i+1,tar,dp);
+        return dp[i][tar]= a || b;
 
+
+    }
 }
