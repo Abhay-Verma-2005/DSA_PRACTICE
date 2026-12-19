@@ -14,8 +14,8 @@ class Solution {
         if(tar==0) return true;
         if(i>=nums.length || tar<0) return false;
         if(dp[i][tar]!=null) return dp[i][tar];
-        boolean a=solve(nums,i+1,tar-nums[i],dp);
         boolean b=solve(nums,i+1,tar,dp);
+        boolean a=solve(nums,i+1,tar-nums[i],dp);
         return dp[i][tar]= a || b;
 
 
