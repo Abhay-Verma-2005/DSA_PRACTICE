@@ -1,23 +1,33 @@
+
 class Solution {
     public int longestPalindromeSubseq(String s) {
         StringBuilder s2 = new StringBuilder(s);
         s2.reverse();
+
         int n = s.length();
+        int[][] dp = new int[n][n];
 
-        int[][]dp=new int [n+1][n+1];
-        
+        for(int[] ele : dp) Arrays.fill(ele, -1);
 
-        for(int i =1;i<=n;i++){
-            for(int j = 1;j<=n;j++){
-                if(s.charAt(i-1)==s2.charAt(j-1)){
-                    dp[i][j]= dp[i-1][j-1]+1;
-                }else {
-                    dp[i][j]= Math.max(dp[i-1][j],dp[i][j-1]);
-                }
-            
-            }
+        return solve(s, s2.toString(), 0, 0, dp);
+    }
+
+    public int solve(String s, String t, int i, int j, int[][] dp) {
+        if(i == s.length() || j == t.length()) return 0;
+
+        if(dp[i][j] != -1) return dp[i][j];
+
+        int ans = 0;
+
+        if(s.charAt(i) == t.charAt(j)) {
+            ans = 1 + solve(s, t, i + 1, j + 1, dp);
+        } else {
+            ans = Math.max(
+                solve(s, t, i + 1, j, dp),
+                solve(s, t, i, j + 1, dp)
+            );
         }
-        int len = dp[n][n];
-        return len;
+
+        return dp[i][j] = ans;
     }
 }
