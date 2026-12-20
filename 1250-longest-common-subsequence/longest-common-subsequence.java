@@ -8,10 +8,10 @@ class Solution {
     }
     public int lcs(String s, String p, int i , int j,int [][] dp){
         if(i>=s.length() || j>=p.length()) return 0;
-        if(dp[i][j]!=-1) return dp[i][j];
         if(s.charAt(i)==p.charAt(j)){
             return 1+lcs(s,p,i+1,j+1,dp);
         }
+        if(dp[i][j]!=-1) return dp[i][j];
         return dp[i][j]=Math.max(lcs(s,p,i+1,j,dp),lcs(s,p,i,j+1,dp));
     }
 }
