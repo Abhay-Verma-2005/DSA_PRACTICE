@@ -1,22 +1,15 @@
 class Solution {
-    int ans=Integer.MAX_VALUE;
-    public int coinChange(int[] coins, int amount) {
-        int[] dp = new int[amount+1];
-        Arrays.fill(dp,Integer.MAX_VALUE);
-        solve(coins,amount,0,dp);
-        if(ans==Integer.MAX_VALUE) return -1;
-        return ans;
-    }
-    public void solve(int[] arr, int amt, int steps, int[]dp){
-        if(amt==0){
-            ans=Math.min(ans,steps);
-            return;
+    public int coinChange(int[] coins, int amt) {
+        int[] dp = new int[amt+1];
+        Arrays.fill(dp,amt+1);
+        dp[0]=0;
+        for(int i=1;i<=amt;i++){
+            for(int ele: coins){
+                if(i<ele) continue;
+                dp[i]=Math.min(dp[i],dp[i-ele]+1);
+            }
         }
-        if(amt<0) return;
-        if(dp[amt]<=steps) return;
-        dp[amt]=steps;
-        for(int i=0;i<arr.length;i++){
-            solve(arr, amt-arr[i], steps+1,dp);
-        }
+        if(dp[amt]>amt) return -1;
+        return dp[amt];
     }
 }
