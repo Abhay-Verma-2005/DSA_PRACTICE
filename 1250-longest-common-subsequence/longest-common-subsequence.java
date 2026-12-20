@@ -1,17 +1,16 @@
 class Solution {
     public int longestCommonSubsequence(String s, String p) {
-        int [][] dp = new int[s.length()][p.length()];
-        for(int[] ele:dp){
-            Arrays.fill(ele,-1);
+        int [][] dp = new int[s.length()+1][p.length()+1];
+        for(int i=1;i<=s.length();i++){
+            for(int j=1;j<=p.length();j++){
+                if(s.charAt(i-1)==p.charAt(j-1)){
+                    dp[i][j]=1+dp[i-1][j-1];
+                }
+                else{
+                    dp[i][j]=Math.max(dp[i-1][j],dp[i][j-1]);
+                }
+            }
         }
-        return lcs(s,p,0,0,dp);
-    }
-    public int lcs(String s, String p, int i , int j,int [][] dp){
-        if(i>=s.length() || j>=p.length()) return 0;
-        if(s.charAt(i)==p.charAt(j)){
-            return 1+lcs(s,p,i+1,j+1,dp);
-        }
-        if(dp[i][j]!=-1) return dp[i][j];
-        return dp[i][j]=Math.max(lcs(s,p,i+1,j,dp),lcs(s,p,i,j+1,dp));
+        return dp[s.length()][p.length()];
     }
 }
