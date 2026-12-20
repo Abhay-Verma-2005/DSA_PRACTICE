@@ -8,8 +8,8 @@ class Solution {
     }
     public int solve(String s , String t, int i , int j,int[][] dp){
         if(i>=s.length() || j>=t.length()) return 0;
-        if(s.charAt(i)==t.charAt(j)) return 1+ solve(s,t,i+1,j+1,dp);
         if(dp[i][j]!=-1) return dp[i][j];
+        if(s.charAt(i)==t.charAt(j)) return 1+ solve(s,t,i+1,j+1,dp);
         return dp[i][j]=Math.max(solve(s,t,i+1,j,dp),solve(s,t,i,j+1,dp));
     }
 }
