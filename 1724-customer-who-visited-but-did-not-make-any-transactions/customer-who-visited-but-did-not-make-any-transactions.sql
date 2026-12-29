@@ -1,4 +1,4 @@
 # Write your MySQL query statement below
-select v.customer_id, Count(v.visit_id) as count_no_trans from visits v left join transactions t on v.visit_id = t.visit_id 
-WHERE t.visit_id IS NULL
-group by v.customer_id ;
+Select k.customer_id as "customer_id" , 
+count(k.visit_id) as "count_no_trans" from Visits k left join transactions t on k.visit_id = t.visit_id where t.visit_id IS NULL
+group by k.customer_id ;;
